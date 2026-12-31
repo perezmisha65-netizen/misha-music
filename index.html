@@ -34,11 +34,15 @@
     .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #ffffff35; border-radius: 10px; background: linear-gradient(145deg, #c0a1ff, #7357da); box-shadow: inset 0 1px #fff8, 0 0 26px #9771fc44; transform: rotate(-8deg); }
     .brand-mark svg { width: 17px; transform: rotate(8deg); }
     .brand-name span { color: #bd9eff; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .support-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid #a9f1ce38; border-radius: 999px; background: #85e7be0d; color: #c7f8de; font-size: 11px; font-weight: 650; transition: .2s; }
     .support-link:hover { border-color: #a9f1ce80; background: #85e7be18; }
     .support-link svg { width: 15px; height: 15px; }
+    .social-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid #d2b4ff3c; border-radius: 999px; background: #bd96ff10; color: #e5d7ff; font-size: 11px; font-weight: 650; transition: .2s; }
+    .social-link:hover { border-color: #d2b4ff88; background: #bd96ff1b; }
+    .social-link svg { width: 15px; height: 15px; }
 
-    .page { width: min(670px, calc(100% - 32px)); margin: 0 auto; padding: 44px 0 74px; }
+    .page { width: min(540px, calc(100% - 32px)); margin: 0 auto; padding: 44px 0 74px; }
     .intro { margin: 0 auto 25px; text-align: center; }
     .eyebrow { width: fit-content; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #e5d9ff23; border-radius: 999px; background: linear-gradient(120deg, #fff1, #b493ff0b 45%, #fff1); box-shadow: inset 0 1px #ffffff17, 0 5px 22px #6b50af19; backdrop-filter: blur(14px); color: #e0d4ff; font-size: 9px; font-weight: 700; letter-spacing: .15em; text-shadow: 0 0 16px #b89bff76; text-transform: uppercase; }
     .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px #92f5cf; }
@@ -100,9 +104,12 @@
 
     @keyframes shine { 0%, 100% { background-position: 100% 50%; } 50% { background-position: 0% 50%; } }
     @media (max-width: 520px) {
-      .nav { min-height: 64px; }
-      .brand { font-size: 15px; }
-      .support-link { padding: 8px 10px; font-size: 10px; }
+      .nav { min-height: 64px; gap: 6px; }
+      .brand { gap: 6px; font-size: 13px; }
+      .brand-mark { width: 28px; height: 28px; }
+      .nav-actions { gap: 4px; }
+      .support-link, .social-link { gap: 4px; padding: 8px 7px; font-size: 8px; white-space: nowrap; }
+      .support-link svg, .social-link svg { width: 13px; height: 13px; }
       .page { padding-top: 30px; }
       .intro { margin-bottom: 18px; }
       .product { border-radius: 16px; }
@@ -131,10 +138,16 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 15.5c3.1-4.6 5.8-4.6 8.4-.7 2.5 3.9 4.8 3.9 7.6-.8M4 9.2c3.1-4.6 5.8-4.6 8.4-.7 2.5 3.9 4.8 3.9 7.6-.8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></span>
         <span class="brand-name">MISHA <span>MUSIC</span></span>
       </a>
-      <a class="support-link" href="https://wa.me/529821299946?text=Hola%20Misha%20Music%2C%20necesito%20soporte." target="_blank" rel="noopener noreferrer" aria-label="Contactar soporte por WhatsApp">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7A8.5 8.5 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.3 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.5 2.1 2 .2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.7.5-1-.1-2.3-.7-3.6-1.8-1.2-1-2.1-2.4-2.3-3.4-.2-1 .1-1.8.6-2.4Z" fill="currentColor"/></svg>
-        Soporte
-      </a>
+      <div class="nav-actions">
+        <a class="support-link" href="https://wa.me/529821299946?text=Hola%20Misha%20Music%2C%20necesito%20soporte." target="_blank" rel="noopener noreferrer" aria-label="Contactar soporte por WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7A8.5 8.5 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.3 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.5 2.1 2 .2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.7.5-1-.1-2.3-.7-3.6-1.8-1.2-1-2.1-2.4-2.3-3.4-.2-1 .1-1.8.6-2.4Z" fill="currentColor"/></svg>
+          Soporte
+        </a>
+        <a class="social-link" href="https://www.instagram.com/mishka_nyx/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram de Misha Music">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.7" cy="6.8" r="1" fill="currentColor"/></svg>
+          Red social
+        </a>
+      </div>
     </nav>
   </header>
 
