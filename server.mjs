@@ -91,7 +91,7 @@ function sendFile(request, response, filePath, download = false) {
   let end = stat.size - 1;
   const headers = {
     "Accept-Ranges": "bytes",
-    "Cache-Control": download ? "private, no-store" : "public, max-age=3600",
+    "Cache-Control": download ? "private, no-store" : path.extname(filePath) === ".html" ? "no-cache" : "public, max-age=3600",
     "Content-Length": stat.size,
     "Content-Type": download ? "application/octet-stream" : mimeTypes.get(path.extname(filePath)) || "application/octet-stream",
     "X-Content-Type-Options": "nosniff"
