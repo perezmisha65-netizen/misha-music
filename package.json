@@ -1,0 +1,8 @@
+{
+  "name": "misha-music-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server.mjs"
+  }
+}
