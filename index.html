@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090913">
+  <meta name="description" content="Beats originales y sonidos para llevar tu próximo proyecto a otra órbita. Encuentra tu sonido en Nébula Sounds.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239b79ff'/%3E%3Cpath d='M6 19c4-6 8-6 11-1s6 5 9-1M6 11c4-6 8-6 11-1s6 5 9-1' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Nébula Sounds — Encuentra tu próximo sonido</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090913;
+      --surface: #11111e;
+      --surface-raised: #171725;
+      --line: rgba(255, 255, 255, .085);
+      --muted: #9897ad;
+      --text: #f5f3ff;
+      --violet: #9b79ff;
+      --mint: #92f5cf;
+      --display: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      --body: "Segoe UI", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+    .shell { width: min(1140px, calc(100% - 48px)); margin-inline: auto; }
+
+    .announcement { min-height: 35px; display: grid; place-items: center; padding: 7px 18px; background: linear-gradient(90deg, #30214c, #432d70, #30214c); color: #e8dfff; font-size: 11px; font-weight: 600; letter-spacing: .11em; text-align: center; }
+    .nav-wrap { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid var(--line); background: rgba(9, 9, 19, .82); backdrop-filter: blur(18px); }
+    .nav { min-height: 75px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; letter-spacing: -.045em; font-size: 20px; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: linear-gradient(145deg, #b493ff, #7152df); box-shadow: 0 0 24px #8966fa52; }
+    .brand-mark svg { width: 17px; height: 17px; }
+    .brand span:last-child { color: #bda9ff; }
+    .nav-links { display: flex; align-items: center; gap: 32px; color: #bebdce; font-size: 13px; }
+    .nav-links a:hover { color: white; }
+    .cart-button { display: inline-flex; align-items: center; gap: 9px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: #ffffff06; cursor: pointer; font-size: 12px; transition: border-color .2s, background .2s; }
+    .cart-button:hover { border-color: #aa8cff70; background: #ffffff0b; }
+    .cart-count { min-width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: #9b79ff; color: white; font-size: 10px; font-weight: 700; }
+
+    .hero { position: relative; min-height: 510px; display: grid; align-items: center; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--line); }
+    .hero::before { position: absolute; z-index: -2; inset: 0; content: ""; background: radial-gradient(ellipse at 73% 44%, #492b743f 0, transparent 39%), radial-gradient(ellipse at 16% 95%, #45257926 0, transparent 41%), linear-gradient(180deg, #0b0a18 0%, #0a0a14 100%); }
+    .hero::after { position: absolute; z-index: -1; inset: -16px; content: ""; opacity: .45; background-image: radial-gradient(1px 1px at 8% 17%, #fff 60%, transparent), radial-gradient(1px 1px at 17% 63%, #bdaaff 60%, transparent), radial-gradient(1px 1px at 38% 21%, #fff 60%, transparent), radial-gradient(1px 1px at 44% 79%, #d1c7ff 60%, transparent), radial-gradient(1px 1px at 87% 17%, #fff 60%, transparent), radial-gradient(1.5px 1.5px at 92% 69%, #d6c8ff 60%, transparent), radial-gradient(1px 1px at 61% 88%, #fff 60%, transparent), radial-gradient(1px 1px at 72% 11%, #fff 60%, transparent), radial-gradient(1px 1px at 27% 92%, #fff 60%, transparent); background-size: 380px 280px; background-position: calc(50% + var(--pointer-x, 0px)) calc(50% + var(--pointer-y, 0px)); }
+    .hero-inner { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 34px; padding-block: 72px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #c7b6ff; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px #92f5cf; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 590px; margin-block: 21px 17px; font-family: var(--display); font-size: clamp(42px, 5.7vw, 70px); font-weight: 600; letter-spacing: -.065em; line-height: 1.03; }
+    .gradient-text { color: #b69aff; background: linear-gradient(95deg, #c7a9ff, #9382ff 55%, #7fe6dc); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-copy { max-width: 435px; color: #aaa9bb; font-size: 14px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; gap: 20px; margin-top: 29px; }
+    .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 18px; border: 0; border-radius: 8px; background: linear-gradient(110deg, #a581ff, #7d68ea); box-shadow: 0 8px 30px #9270ff32; color: white; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform .2s, filter .2s; }
+    .primary-button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .text-link { color: #d4c8f7; font-size: 12px; font-weight: 600; }
+    .text-link:hover { color: white; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 25px; color: #858398; font-size: 10px; }
+    .hero-note svg { color: var(--mint); }
+    .orbit { position: relative; height: 348px; display: grid; place-items: center; perspective: 950px; }
+    .orbit-ring { position: absolute; width: 320px; height: 100px; border: 1px solid #bc9dff36; border-radius: 50%; transform: rotate(-24deg); animation: ring-float-one 9s ease-in-out infinite alternate; }
+    .orbit-ring.ring-two { width: 380px; height: 140px; border-color: #9f86ff1c; transform: rotate(36deg); animation: ring-float-two 11s ease-in-out infinite alternate; }
+    .planet { position: relative; width: 212px; height: 212px; border: 1px solid #e4d4ff35; border-radius: 50%; background: radial-gradient(circle at 32% 25%, #d9bdff 0, #9778ee 18%, #543c9e 47%, #211c4e 74%, #121126 100%); box-shadow: inset -27px -16px 42px #070717b8, inset 13px 8px 22px #f1d5ff5c, 0 0 78px #9675ff49; transform-style: preserve-3d; animation: planet-float 7s ease-in-out infinite; }
+    .planet::before { position: absolute; inset: 44% -37%; height: 31%; content: ""; border: 8px solid #b79cff82; border-left-color: #e1d2ff9c; border-right-color: #7457db72; border-radius: 50%; transform: rotate(-24deg); box-shadow: 0 0 17px #ae87ff45; }
+    .planet::after { position: absolute; right: 28px; bottom: 32px; width: 35px; height: 10px; border-radius: 50%; background: #b59aff42; content: ""; filter: blur(6px); }
+    .orbit-spark { position: absolute; z-index: 2; width: 7px; height: 7px; border-radius: 50%; background: #d6c7ff; box-shadow: 0 0 14px 3px #b390ff90; animation: spark-pulse 2.6s ease-in-out infinite; }
+    .spark-one { top: 49px; right: 91px; }
+    .spark-two { bottom: 60px; left: 77px; width: 4px; height: 4px; }
+    .floating-label { position: absolute; right: 7px; bottom: 32px; padding: 12px 15px; border: 1px solid #ffffff17; border-radius: 11px; background: #171525c9; backdrop-filter: blur(12px); box-shadow: 0 12px 35px #0004; }
+    .floating-label strong { display: block; font-family: var(--display); font-size: 11px; }
+    .floating-label span { display: block; margin-top: 4px; color: #9290a6; font-size: 9px; }
+
+    .perks { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+    .perk { display: flex; align-items: center; justify-content: center; gap: 11px; min-height: 78px; color: #a6a4b7; font-size: 11px; }
+    .perk + .perk { border-left: 1px solid var(--line); }
+    .perk-icon { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid #9a7bff2b; border-radius: 9px; background: #9070ff0e; color: #b8a4ff; }
+    .perk strong { display: block; margin-bottom: 3px; color: #f2efff; font-size: 11px; }
+
+    .catalog { padding-block: 82px 88px; }
+    .catalog-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 27px; }
+    .section-kicker { margin-bottom: 9px; color: #ab91ff; font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin-bottom: 0; font-family: var(--display); font-size: clamp(28px, 3vw, 37px); font-weight: 600; letter-spacing: -.05em; }
+    .catalog-description { margin-top: 8px; margin-bottom: 0; color: var(--muted); font-size: 12px; }
+    .catalog-tools { display: flex; align-items: center; gap: 9px; }
+    .search { width: 155px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; outline: 0; background: #11111e; color: white; font-family: var(--body); font-size: 11px; }
+    .search::placeholder { color: #77768a; }
+    .search:focus { border-color: #9b79ff8c; }
+    .filters { display: flex; gap: 7px; margin-bottom: 23px; overflow-x: auto; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter { flex: 0 0 auto; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: #aaa8bb; font-size: 10px; cursor: pointer; transition: .2s; }
+    .filter:hover { border-color: #b99fff72; color: white; }
+    .filter.active { border-color: #9b79ff70; background: #9b79ff20; color: #ddceff; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+    .product-card { --tilt-x: 0deg; --tilt-y: 0deg; --spotlight-x: 50%; --spotlight-y: 50%; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: radial-gradient(circle at var(--spotlight-x) var(--spotlight-y), #9b79ff1b, transparent 55%), linear-gradient(165deg, #151522, #10101b); transform-style: preserve-3d; transition: border-color .25s, transform .25s ease, box-shadow .25s; }
+    .product-card:hover { transform: perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)) translateY(-5px); border-color: #ad92ff70; box-shadow: 0 20px 44px #0005, 0 0 25px #9b79ff12; }
+    .artwork { position: relative; height: 155px; display: grid; place-items: center; overflow: hidden; }
+    .artwork::before, .artwork::after { position: absolute; content: ""; border-radius: 50%; }
+    .artwork::before { width: 128px; height: 128px; background: var(--planet); box-shadow: inset -20px -12px 27px #090916a8, 0 0 47px var(--glow); animation: mini-planet-float 6s ease-in-out infinite; }
+    .artwork::after { width: 194px; height: 59px; border: 4px solid color-mix(in srgb, var(--planet) 48%, transparent); transform: rotate(-27deg); animation: mini-orbit 8s ease-in-out infinite alternate; }
+    .artwork-one { --planet: #a276e8; --glow: #8b5de055; background: radial-gradient(ellipse at 50% 76%, #6342b04d, transparent 64%), #11111f; }
+    .artwork-one::before { background: radial-gradient(circle at 36% 28%, #e9c0ff, #ab74e0 36%, #4b307e 75%); }
+    .artwork-two { --planet: #69c9db; --glow: #53b5ce4d; background: radial-gradient(ellipse at 51% 77%, #29798b4d, transparent 65%), #10151e; }
+    .artwork-two::before { background: radial-gradient(circle at 32% 30%, #c5fff4, #52bdc5 34%, #265b83 77%); }
+    .artwork-three { --planet: #ec9d71; --glow: #e878573d; background: radial-gradient(ellipse at 50% 76%, #a24b3a42, transparent 65%), #191219; }
+    .artwork-three::before { background: radial-gradient(circle at 35% 27%, #ffe5ab, #e29170 37%, #873d65 78%); }
+    .artwork-four { --planet: #9d88f5; --glow: #7866ef50; background: radial-gradient(ellipse at 50% 76%, #5040aa42, transparent 65%), #11111e; }
+    .artwork-four::before { background: radial-gradient(circle at 37% 30%, #dfd4ff, #9681f0 36%, #493b8d 78%); }
+    .artwork-five { --planet: #e1bb75; --glow: #dca74739; background: radial-gradient(ellipse at 50% 76%, #95693342, transparent 65%), #181510; }
+    .artwork-five::before { background: radial-gradient(circle at 33% 30%, #fff2c3, #dbaf62 36%, #805637 78%); }
+    .artwork-six { --planet: #e6819b; --glow: #c8497850; background: radial-gradient(ellipse at 50% 76%, #8c2f6340, transparent 65%), #1a111b; }
+    .artwork-six::before { background: radial-gradient(circle at 35% 29%, #ffd0d8, #d7729d 35%, #6e366b 78%); }
+    .artwork-seven { --planet: #67c9a2; --glow: #57cf9d44; background: radial-gradient(ellipse at 50% 76%, #27785942, transparent 65%), #101814; }
+    .artwork-seven::before { background: radial-gradient(circle at 35% 27%, #c8ffe4, #5fc79a 36%, #286d5d 78%); }
+    .artwork-eight { --planet: #759bea; --glow: #587fdf50; background: radial-gradient(ellipse at 50% 76%, #364f9e42, transparent 65%), #10131e; }
+    .artwork-eight::before { background: radial-gradient(circle at 35% 29%, #d0e4ff, #7295e2 36%, #394a91 78%); }
+    .artwork.stars { background-image: radial-gradient(1px 1px at 21% 24%, #fff 50%, transparent), radial-gradient(1px 1px at 79% 19%, #fff 50%, transparent), radial-gradient(1px 1px at 84% 77%, #fff 50%, transparent), radial-gradient(1px 1px at 15% 72%, #fff 50%, transparent), radial-gradient(1px 1px at 60% 12%, #fff 50%, transparent), radial-gradient(ellipse at 50% 76%, #3020444d, transparent 65%), #11111e; }
+    .play-button { position: absolute; z-index: 2; left: 12px; bottom: 12px; width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid #ffffff2b; border-radius: 50%; background: #10101bbf; color: white; cursor: pointer; transition: background .2s, transform .2s; }
+    .play-button:hover { transform: scale(1.07); background: #9b79ff; }
+    .play-button svg { width: 12px; height: 12px; }
+    .license-badge { position: absolute; top: 12px; right: 11px; padding: 5px 8px; border: 1px solid #ffffff21; border-radius: 999px; background: #11111ca6; color: #eee9ff; font-size: 8px; font-weight: 600; letter-spacing: .04em; }
+    .card-body { padding: 14px 13px 13px; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 5px; color: #9a98ad; font-size: 9px; }
+    .tag { color: #b69eff; font-weight: 600; }
+    .product-card h3 { overflow: hidden; margin: 9px 0 12px; font-family: var(--display); font-size: 15px; font-weight: 600; letter-spacing: -.025em; text-overflow: ellipsis; white-space: nowrap; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 11px; border-top: 1px solid var(--line); }
+    .price { font-family: var(--display); font-size: 16px; font-weight: 700; }
+    .price small { display: block; margin-top: 2px; color: #9391a7; font-family: var(--body); font-size: 8px; font-weight: 400; }
+    .add-button { padding: 8px 9px; border: 1px solid #a288ff53; border-radius: 6px; background: #9b79ff16; color: #d8caff; font-size: 9px; font-weight: 600; cursor: pointer; transition: .2s; }
+    .add-button:hover { background: #9b79ff35; }
+    .empty-state { grid-column: 1 / -1; padding: 52px 20px; border: 1px dashed var(--line); border-radius: 11px; color: var(--muted); text-align: center; font-size: 13px; }
+
+    .custom-banner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 28px; overflow: hidden; margin-bottom: 84px; padding: 31px 35px; border: 1px solid #9b79ff3b; border-radius: 14px; background: radial-gradient(ellipse at 91% 50%, #7453c532, transparent 33%), linear-gradient(110deg, #171324, #171522); }
+    .custom-banner::after { position: absolute; right: 130px; top: -81px; width: 220px; height: 220px; border: 1px solid #b797ff19; border-radius: 50%; content: ""; box-shadow: 0 0 0 20px #b797ff08, 0 0 0 40px #b797ff05; animation: banner-orbit 18s linear infinite; }
+    .custom-copy { position: relative; z-index: 1; }
+    .custom-copy h2 { font-size: 24px; }
+    .custom-copy p { margin: 7px 0 0; color: #aaa8bb; font-size: 11px; }
+    .custom-banner .primary-button { position: relative; z-index: 1; flex-shrink: 0; }
+    .footer { padding-block: 23px; border-top: 1px solid var(--line); color: #828095; font-size: 10px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { color: #d5c6ff; font-family: var(--display); font-weight: 700; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer a:hover { color: white; }
+
+    .motion-enabled [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .7s ease var(--reveal-delay, 0ms), transform .7s cubic-bezier(.2,.75,.25,1) var(--reveal-delay, 0ms); }
+    .motion-enabled [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    .motion-enabled [data-reveal].is-visible.product-card:hover { transform: perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)) translateY(-5px); }
+    @keyframes planet-float { 0%, 100% { transform: perspective(700px) rotateX(13deg) rotateY(-17deg) translate3d(0,0,0); } 50% { transform: perspective(700px) rotateX(19deg) rotateY(12deg) translate3d(0,-13px,18px); } }
+    @keyframes ring-float-one { from { transform: rotate(-24deg) translate3d(-5px, 1px, 0); } to { transform: rotate(-19deg) translate3d(7px, -8px, 12px); } }
+    @keyframes ring-float-two { from { transform: rotate(36deg) translate3d(6px, -5px, -10px); } to { transform: rotate(30deg) translate3d(-6px, 6px, 8px); } }
+    @keyframes spark-pulse { 0%, 100% { opacity: .55; scale: .8; } 50% { opacity: 1; scale: 1.35; } }
+    @keyframes mini-planet-float { from { transform: translate3d(0,0,12px) rotate(-4deg); } to { transform: translate3d(0,-7px,26px) rotate(5deg); } }
+    @keyframes mini-orbit { from { transform: rotate(-31deg) scale(.96); opacity: .65; } to { transform: rotate(-22deg) scale(1.04); opacity: 1; } }
+    @keyframes banner-orbit { to { transform: rotate(360deg); } }
+
+    @media (min-width: 1440px) {
+      .shell { width: min(1480px, calc(100% - 120px)); }
+      .nav { min-height: 82px; }
+      .hero { min-height: min(770px, calc(100svh - 117px)); }
+      .hero-inner { gap: 90px; }
+      h1 { max-width: 760px; font-size: clamp(72px, 5.2vw, 100px); }
+      .hero-copy { max-width: 550px; font-size: 17px; }
+      .hero-actions { margin-top: 36px; }
+      .orbit { transform: scale(1.22); }
+      .catalog { padding-block: 100px 108px; }
+      .catalog-head { margin-bottom: 34px; }
+      .product-grid { gap: 22px; }
+      .artwork { height: 220px; }
+      .artwork::before { width: 164px; height: 164px; }
+      .artwork::after { width: 240px; height: 76px; }
+      .card-body { padding: 18px 17px 16px; }
+      .product-card h3 { font-size: 18px; }
+      .card-meta { font-size: 11px; }
+      .price { font-size: 19px; }
+      .add-button { padding: 10px 13px; font-size: 11px; }
+      .custom-banner { margin-bottom: 104px; padding: 40px 46px; }
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .hero-inner > div:first-child { animation: hero-copy-enter .9s cubic-bezier(.2,.75,.25,1) both; }
+      .orbit { animation: hero-orbit-enter 1.2s cubic-bezier(.2,.75,.25,1) both; }
+      .primary-button { position: relative; overflow: hidden; }
+      .primary-button::after { position: absolute; inset: -80% auto -80% -45%; width: 30%; content: ""; background: #ffffff35; transform: rotate(20deg); transition: left .65s cubic-bezier(.2,.75,.25,1); }
+      .primary-button:hover::after { left: 125%; }
+      .cart-count { transition: transform .2s; }
+      .cart-button:hover .cart-count { transform: scale(1.16); }
+    }
+    @keyframes hero-copy-enter { from { opacity: 0; transform: translate3d(0,22px,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+    @keyframes hero-orbit-enter { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero::after { animation: star-drift 100s linear infinite; }
+      .eyebrow-dot { animation: spark-pulse 2.6s ease-in-out infinite; }
+    }
+    @keyframes star-drift { to { background-position: calc(50% + 24px) calc(50% - 18px); } }
+    .overlay { position: fixed; z-index: 20; inset: 0; visibility: hidden; background: #05050bb3; opacity: 0; transition: opacity .22s, visibility .22s; }
+    .overlay.open { visibility: visible; opacity: 1; }
+    .cart-panel { position: absolute; top: 0; right: 0; width: min(410px, 100%); height: 100%; display: flex; flex-direction: column; padding: 25px; border-left: 1px solid var(--line); background: #10101c; transform: translateX(100%); transition: transform .25s ease; }
+    .overlay.open .cart-panel { transform: translateX(0); }
+    .cart-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .cart-head h2 { font-size: 22px; }
+    .close-cart { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; font-size: 17px; }
+    .cart-items { flex: 1; overflow-y: auto; }
+    .cart-empty { padding-block: 50px; color: var(--muted); text-align: center; font-size: 12px; }
+    .cart-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .cart-item-name { font-size: 12px; font-weight: 600; }
+    .cart-item-license { margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .cart-item-price { color: #ddd2ff; font-family: var(--display); font-size: 13px; font-weight: 700; }
+    .remove-item { display: block; margin-top: 6px; padding: 0; border: 0; background: none; color: #a5a1b8; font-size: 9px; text-decoration: underline; cursor: pointer; }
+    .cart-foot { padding-top: 17px; border-top: 1px solid var(--line); }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 13px; }
+    .cart-total strong { font-family: var(--display); font-size: 17px; }
+    .checkout { width: 100%; padding: 13px; }
+    .cart-note { margin: 11px 0 0; color: #858398; font-size: 9px; line-height: 1.6; text-align: center; }
+    .toast { position: fixed; z-index: 30; right: 24px; bottom: 24px; max-width: calc(100vw - 48px); padding: 12px 16px; border: 1px solid #9b79ff4d; border-radius: 9px; background: #1b182b; box-shadow: 0 12px 35px #0006; color: #e6dcff; font-size: 11px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: .2s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 850px) {
+      .hero-inner { grid-template-columns: 1.1fr .9fr; gap: 5px; }
+      .orbit { transform: scale(.85); }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .artwork { height: 180px; }
+    }
+    @media (max-width: 600px) {
+      .shell { width: min(100% - 34px, 430px); }
+      .announcement { font-size: 9px; }
+      .nav { min-height: 65px; gap: 12px; }
+      .brand { font-size: 17px; }
+      .nav-links { display: none; }
+      .cart-button { padding: 8px 10px; font-size: 10px; }
+      .hero { min-height: auto; }
+      .hero-inner { grid-template-columns: 1fr; gap: 0; padding-block: 58px 29px; }
+      h1 { max-width: 430px; font-size: clamp(44px, 12vw, 59px); }
+      .hero-copy { max-width: 380px; font-size: 13px; }
+      .orbit { height: 233px; margin-top: 4px; transform: scale(.7); transform-origin: center top; margin-bottom: -52px; }
+      .floating-label { right: -1px; bottom: 23px; }
+      .perks { grid-template-columns: 1fr; padding-block: 7px; }
+      .perk { justify-content: flex-start; min-height: 54px; }
+      .perk + .perk { border-top: 1px solid var(--line); border-left: 0; }
+      .catalog { padding-block: 61px 65px; }
+      .catalog-head { align-items: flex-start; flex-direction: column; margin-bottom: 19px; }
+      .catalog-tools { width: 100%; }
+      .search { width: 100%; }
+      .product-grid { gap: 11px; }
+      .artwork { height: 132px; }
+      .artwork::before { width: 108px; height: 108px; }
+      .artwork::after { width: 166px; height: 50px; }
+      .card-body { padding: 12px 10px 10px; }
+      .product-card h3 { font-size: 13px; }
+      .card-meta { font-size: 8px; }
+      .add-button { padding: 7px; font-size: 8px; }
+      .custom-banner { align-items: flex-start; flex-direction: column; margin-bottom: 60px; padding: 25px 21px; }
+      .custom-copy h2 { font-size: 22px; }
+      .custom-banner::after { right: -68px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+    }
+    @media (max-width: 850px) {
+      .product-card:hover { transform: translateY(-3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .motion-enabled [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">NUEVOS SONIDOS · LICENCIAS DESDE $19.99 · DESCARGA INSTANTÁNEA</div>
+
+  <div class="nav-wrap">
+    <nav class="nav shell" aria-label="Navegación principal">
+      <a class="brand" href="#" aria-label="Nébula Sounds, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 15.5c3.1-4.6 5.8-4.6 8.4-.7 2.5 3.9 4.8 3.9 7.6-.8M4 9.2c3.1-4.6 5.8-4.6 8.4-.7 2.5 3.9 4.8 3.9 7.6-.8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span>NÉBULA <span>SOUNDS</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#beats">Beats</a>
+        <a href="#beats" data-filter-link="Drill">Géneros</a>
+        <a href="#contacto">Licencias</a>
+      </div>
+      <button class="cart-button" id="open-cart" type="button" aria-label="Abrir carrito">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.4 11.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 9H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1" fill="currentColor"/><circle cx="18" cy="21" r="1" fill="currentColor"/></svg>
+        Carrito <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner shell">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Tu próximo hit está aquí</div>
+          <h1>Sonidos de otro <span class="gradient-text">universo.</span></h1>
+          <p class="hero-copy">Beats originales y sonidos únicos, listos para llevar tu música a otra dimensión. Encuentra tu sonido. Hazlo tuyo.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#beats">Explorar beats <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#contacto">¿Un sonido a medida?</a>
+          </div>
+          <div class="hero-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Licencias claras · Descarga al instante · Sonido profesional
+          </div>
+        </div>
+        <div class="orbit" aria-hidden="true">
+          <div class="orbit-ring"></div><div class="orbit-ring ring-two"></div>
+          <span class="orbit-spark spark-one"></span><span class="orbit-spark spark-two"></span>
+          <div class="planet"></div>
+          <div class="floating-label"><strong>Hecho para sonar diferente</strong><span>Tu siguiente proyecto empieza aquí</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="perks shell" aria-label="Ventajas">
+      <div class="perk" data-reveal><span class="perk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Listo para lanzar</strong>WAV de alta calidad</span></div>
+      <div class="perk" data-reveal><span class="perk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4m-3 7h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Descarga al instante</strong>Accede a tus archivos enseguida</span></div>
+      <div class="perk" data-reveal><span class="perk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 2.9 8.2 7 10 4.1-1.8 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>Licencia transparente</strong>Sin sorpresas, solo música</span></div>
+    </div>
+
+    <section class="catalog shell" id="beats">
+      <div class="catalog-head">
+        <div data-reveal>
+          <div class="section-kicker">Explora la colección</div>
+          <h2>El sonido que buscas.</h2>
+          <p class="catalog-description">Beats y sonidos originales para darle vida a tu próximo proyecto.</p>
+        </div>
+        <div class="catalog-tools" data-reveal>
+          <input class="search" id="search" type="search" placeholder="Buscar un beat..." aria-label="Buscar beats">
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar por género" data-reveal>
+        <button class="filter active" type="button" data-filter="Todos">Todos los beats</button>
+        <button class="filter" type="button" data-filter="Trap">Trap</button>
+        <button class="filter" type="button" data-filter="R&B">R&B</button>
+        <button class="filter" type="button" data-filter="Drill">Drill</button>
+        <button class="filter" type="button" data-filter="Lo-fi">Lo-fi</button>
+        <button class="filter" type="button" data-filter="Afrobeats">Afrobeats</button>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="custom-banner shell" id="contacto" data-reveal>
+      <div class="custom-copy">
+        <div class="section-kicker">Creado para ti</div>
+        <h2>¿Tienes un sonido en mente?</h2>
+        <p>Hablemos de tu proyecto. Creamos beats a medida para tu visión.</p>
+      </div>
+      <a class="primary-button" href="mailto:hola@nebulasounds.com?subject=Beat%20personalizado">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner shell">
+      <a class="footer-brand" href="#">NÉBULA SOUNDS</a>
+      <span>© <span id="year"></span> Nébula Sounds. Hecho para crear.</span>
+      <div class="footer-links" data-reveal><a href="#contacto">Contacto</a><a href="#beats">Licencias</a></div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-head"><h2 id="cart-title">Tu carrito</h2><button class="close-cart" id="close-cart" type="button" aria-label="Cerrar carrito">×</button></div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-foot">
+        <div class="cart-total"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+        <button class="primary-button checkout" id="checkout" type="button">Solicitar compra <span aria-hidden="true">↗</span></button>
+        <p class="cart-note">La compra se coordina por correo. Recibirás los detalles de licencia y entrega al confirmar.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Órbita Cero", genre: "Trap", bpm: 142, key: "F#m", price: 29.99, art: "artwork-one" },
+      { id: 2, name: "Luna de Agua", genre: "R&B", bpm: 88, key: "C#m", price: 24.99, art: "artwork-two" },
+      { id: 3, name: "Última Señal", genre: "Drill", bpm: 140, key: "Gm", price: 34.99, art: "artwork-three" },
+      { id: 4, name: "Ecos de Saturno", genre: "Lo-fi", bpm: 76, key: "Dm", price: 19.99, art: "artwork-four" },
+      { id: 5, name: "Sol de Medianoche", genre: "Afrobeats", bpm: 108, key: "Am", price: 29.99, art: "artwork-five" },
+      { id: 6, name: "Gravedad", genre: "Trap", bpm: 150, key: "Bbm", price: 29.99, art: "artwork-six" },
+      { id: 7, name: "Jardín Espacial", genre: "R&B", bpm: 94, key: "Em", price: 24.99, art: "artwork-seven" },
+      { id: 8, name: "Lejos de Aquí", genre: "Lo-fi", bpm: 82, key: "G#m", price: 19.99, art: "artwork-eight" }
+    ];
+
+    const grid = document.querySelector("#product-grid");
+    const cart = [];
+    let activeFilter = "Todos";
+    let searchTerm = "";
+    let toastTimeout;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealObserver = !reducedMotion && "IntersectionObserver" in window
+      ? new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" })
+      : null;
+
+    if (revealObserver) document.body.classList.add("motion-enabled");
+
+    function observeReveals(root = document) {
+      if (!revealObserver) return;
+      root.querySelectorAll("[data-reveal]:not([data-reveal-observed])").forEach((element) => {
+        element.dataset.revealObserved = "true";
+        revealObserver.observe(element);
+      });
+    }
+
+    const formatPrice = (price) => `$${price.toFixed(2)}`;
+
+    function renderProducts() {
+      const filtered = products.filter((product) => {
+        const matchesGenre = activeFilter === "Todos" || product.genre === activeFilter;
+        const matchesSearch = `${product.name} ${product.genre}`.toLowerCase().includes(searchTerm);
+        return matchesGenre && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty-state">No encontramos beats con ese nombre. Prueba con otro término o género.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((product, index) => `
+        <article class="product-card" data-reveal style="--reveal-delay: ${index % 4 * 75}ms">
+          <div class="artwork stars ${product.art}" aria-label="Arte espacial de ${product.name}" role="img">
+            <span class="license-badge">LEASE · WAV</span>
+            <button class="play-button" type="button" aria-label="Vista previa no disponible para ${product.name}" title="La vista previa estará disponible próximamente">
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3.8c0-.6.7-.9 1.2-.6l6.1 4.1a.8.8 0 0 1 0 1.3l-6.1 4.1c-.5.3-1.2 0-1.2-.6V3.8Z"/></svg>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span class="tag">${product.genre}</span><span>${product.bpm} BPM · ${product.key}</span></div>
+            <h3>${product.name}</h3>
+            <div class="card-bottom">
+              <div class="price">${formatPrice(product.price)}<small>Licencia básica</small></div>
+              <button class="add-button" type="button" data-add="${product.id}">Añadir +</button>
+            </div>
+          </div>
+        </article>`).join("");
+      observeReveals(grid);
+    }
+
+    function renderCart() {
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+      document.querySelector("#cart-count").textContent = count;
+      document.querySelector("#cart-total").textContent = formatPrice(total);
+      const container = document.querySelector("#cart-items");
+
+      if (!cart.length) {
+        container.innerHTML = '<div class="cart-empty">Tu carrito está vacío.<br>Encuentra el sonido perfecto para tu proyecto.</div>';
+        return;
+      }
+
+      container.innerHTML = cart.map(({ product, quantity }) => `
+        <div class="cart-item">
+          <div><div class="cart-item-name">${product.name}${quantity > 1 ? ` × ${quantity}` : ""}</div><div class="cart-item-license">${product.genre} · Licencia básica</div></div>
+          <div><div class="cart-item-price">${formatPrice(product.price * quantity)}</div><button class="remove-item" type="button" data-remove="${product.id}">Quitar</button></div>
+        </div>`).join("");
+    }
+
+    function showToast(message) {
+      const toast = document.querySelector("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function setCartOpen(open) {
+      const overlay = document.querySelector("#cart-overlay");
+      overlay.classList.toggle("open", open);
+      overlay.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
+      if (open) document.querySelector("#close-cart").focus();
+    }
+
+    document.querySelector(".filters").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll(".filter").forEach((filter) => filter.classList.toggle("active", filter === button));
+      renderProducts();
+    });
+
+    document.querySelectorAll("[data-filter-link]").forEach((link) => link.addEventListener("click", () => {
+      const filter = link.dataset.filterLink;
+      activeFilter = filter;
+      document.querySelectorAll(".filter").forEach((button) => button.classList.toggle("active", button.dataset.filter === filter));
+      renderProducts();
+    }));
+
+    document.querySelector("#search").addEventListener("input", (event) => {
+      searchTerm = event.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    grid.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-add]");
+      if (button) {
+        const product = products.find((item) => item.id === Number(button.dataset.add));
+        const existing = cart.find((item) => item.product.id === product.id);
+        if (existing) existing.quantity += 1;
+        else cart.push({ product, quantity: 1 });
+        renderCart();
+        showToast(`${product.name} añadido al carrito`);
+        return;
+      }
+      if (event.target.closest(".play-button")) {
+        showToast("Las muestras de audio estarán disponibles próximamente");
+      }
+    });
+
+    if (!reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      grid.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+        const card = event.target.closest(".product-card");
+        if (!card) return;
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        card.style.setProperty("--tilt-x", `${((x - 0.5) * 9).toFixed(2)}deg`);
+        card.style.setProperty("--tilt-y", `${((0.5 - y) * 9).toFixed(2)}deg`);
+        card.style.setProperty("--spotlight-x", `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty("--spotlight-y", `${(y * 100).toFixed(1)}%`);
+      });
+      grid.addEventListener("pointerout", (event) => {
+        const card = event.target.closest(".product-card");
+        if (!card || card.contains(event.relatedTarget)) return;
+        card.style.removeProperty("--tilt-x");
+        card.style.removeProperty("--tilt-y");
+        card.style.removeProperty("--spotlight-x");
+        card.style.removeProperty("--spotlight-y");
+      });
+      const hero = document.querySelector(".hero");
+      let pointerFrame = 0;
+      hero.addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse" || pointerFrame) return;
+        pointerFrame = requestAnimationFrame(() => {
+          const bounds = hero.getBoundingClientRect();
+          hero.style.setProperty("--pointer-x", `${((event.clientX / bounds.width) * 18 - 9).toFixed(1)}px`);
+          hero.style.setProperty("--pointer-y", `${((event.clientY - bounds.top) / bounds.height * 14 - 7).toFixed(1)}px`);
+          pointerFrame = 0;
+        });
+      });
+    }
+
+    document.querySelector("#cart-items").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-remove]");
+      if (!button) return;
+      const index = cart.findIndex((item) => item.product.id === Number(button.dataset.remove));
+      if (index !== -1) cart.splice(index, 1);
+      renderCart();
+    });
+
+    document.querySelector("#open-cart").addEventListener("click", () => setCartOpen(true));
+    document.querySelector("#close-cart").addEventListener("click", () => setCartOpen(false));
+    document.querySelector("#cart-overlay").addEventListener("click", (event) => {
+      if (event.target.id === "cart-overlay") setCartOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setCartOpen(false);
+    });
+    document.querySelector("#checkout").addEventListener("click", () => {
+      if (!cart.length) {
+        showToast("Añade un beat antes de solicitar la compra");
+        return;
+      }
+      const lines = cart.map(({ product, quantity }) => `- ${product.name} x${quantity}: ${formatPrice(product.price * quantity)}`);
+      const total = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+      const subject = encodeURIComponent("Solicitud de compra — Nébula Sounds");
+      const body = encodeURIComponent(`Hola, quiero solicitar estos beats:\n\n${lines.join("\n")}\n\nTotal: ${formatPrice(total)}\n\nPor favor, envíenme los detalles de licencia y pago.`);
+      window.location.href = `mailto:hola@nebulasounds.com?subject=${subject}&body=${body}`;
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    observeReveals();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
