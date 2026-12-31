@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080812">
-  <meta name="description" content="Reguetón Galaxy de Misha Music. Mira el visualizer, escucha el preview de 60 segundos y compra el beat por $2 USD.">
+  <meta name="theme-color" content="#181926">
+  <meta name="description" content="Misha Music presenta Reguetón Galaxy. Mira el visualizer, escucha 60 segundos del beat y cómpralo por $2 USD.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239b79ff'/%3E%3Cpath d='M6 19c4-6 8-6 11-1s6 5 9-1M6 11c4-6 8-6 11-1s6 5 9-1' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
   <title>Reguetón Galaxy — Misha Music</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #080812;
-      --ink: #f7f4ff;
-      --muted: #a6a3b8;
+      --bg: #181926;
+      --bg-deep: #12131f;
+      --ink: #f8f7fc;
+      --muted: #b1b0be;
       --line: #ffffff18;
-      --violet: #ac8bff;
+      --violet: #ab08f2;
+      --orange: #ff793d;
       --mint: #9af1d0;
       --display: "Avenir Next", Avenir, "Segoe UI", sans-serif;
       --body: "Segoe UI", Arial, sans-serif;
@@ -22,109 +24,162 @@
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { min-width: 320px; margin: 0; overflow-x: hidden; background: var(--bg); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
-    body::before { position: fixed; z-index: -1; inset: 0; background: radial-gradient(1px 1px at 12% 21%, #fff9 50%, transparent 100%), radial-gradient(1px 1px at 23% 75%, #d9c8ffad 50%, transparent 100%), radial-gradient(1px 1px at 72% 18%, #fff9 50%, transparent 100%), radial-gradient(1.5px 1.5px at 88% 62%, #fff9 50%, transparent 100%), radial-gradient(1px 1px at 49% 47%, #bdaaff9c 50%, transparent 100%), radial-gradient(ellipse at 72% 43%, #56368d35, transparent 39%), #080812; background-size: 340px 300px, 430px 380px, 390px 370px, 480px 410px, 360px 360px, auto, auto; content: ""; pointer-events: none; }
+    body::before { position: fixed; z-index: -1; inset: 0; background: radial-gradient(1px 1px at 12% 21%, #fff8 50%, transparent 100%), radial-gradient(1px 1px at 23% 75%, #d9c8ff9c 50%, transparent 100%), radial-gradient(1px 1px at 72% 18%, #fff8 50%, transparent 100%), radial-gradient(1.5px 1.5px at 88% 62%, #fff8 50%, transparent 100%), radial-gradient(ellipse at 72% 43%, #56368d22, transparent 39%), var(--bg); background-size: 340px 300px, 430px 380px, 390px 370px, 480px 410px, auto, auto; content: ""; pointer-events: none; }
     a { color: inherit; text-decoration: none; }
     button, audio { font: inherit; }
     button:focus-visible, a:focus-visible, audio:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
-    .shell { width: min(1140px, calc(100% - 40px)); margin-inline: auto; }
+    .shell { width: min(1460px, calc(100% - 64px)); margin-inline: auto; }
 
-    .nav-wrap { position: relative; z-index: 4; border-bottom: 1px solid var(--line); background: #090913ba; backdrop-filter: blur(20px); }
-    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 17px; font-weight: 750; letter-spacing: .035em; }
-    .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid #ffffff35; border-radius: 10px; background: linear-gradient(145deg, #c0a1ff, #7357da); box-shadow: inset 0 1px #fff8, 0 0 26px #9771fc44; transform: rotate(-8deg); }
+    .nav-wrap { position: relative; z-index: 4; border-bottom: 1px solid var(--line); background: #181926e8; }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 17px; font-weight: 750; letter-spacing: .035em; }
+    .brand-mark { width: 33px; height: 33px; display: grid; place-items: center; border: 1px solid #ffffff35; border-radius: 10px; background: linear-gradient(145deg, #c0a1ff, #7357da); box-shadow: inset 0 1px #fff8, 0 0 25px #9771fc44; transform: rotate(-8deg); }
     .brand-mark svg { width: 17px; transform: rotate(8deg); }
     .brand-name span { color: #bd9eff; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .support-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid #a9f1ce38; border-radius: 999px; background: #85e7be0d; color: #c7f8de; font-size: 11px; font-weight: 650; transition: .2s; }
-    .support-link:hover { border-color: #a9f1ce80; background: #85e7be18; }
-    .support-link svg { width: 15px; height: 15px; }
-    .social-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid #d2b4ff3c; border-radius: 999px; background: #bd96ff10; color: #e5d7ff; font-size: 11px; font-weight: 650; transition: .2s; }
-    .social-link:hover { border-color: #d2b4ff88; background: #bd96ff1b; }
-    .social-link svg { width: 15px; height: 15px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 36px); color: #d0ceda; font-size: 12px; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: white; }
+    .nav-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; }
+    .support-link, .social-link { display: inline-flex; align-items: center; gap: 7px; padding: 10px 13px; border: 1px solid #ffffff24; border-radius: 999px; background: linear-gradient(130deg, #ffffff12, #ffffff05); box-shadow: inset 0 1px #ffffff18; backdrop-filter: blur(12px); font-size: 10px; font-weight: 650; white-space: nowrap; transition: .2s; }
+    .support-link { border-color: #a9f1ce38; background: #85e7be0d; color: #c7f8de; }
+    .social-link { border-color: #d2b4ff3c; color: #e5d7ff; }
+    .support-link:hover, .social-link:hover { transform: translateY(-2px); border-color: #d6c2ff88; background-color: #ffffff14; }
+    .support-link svg, .social-link svg { width: 14px; height: 14px; flex: 0 0 auto; }
 
-    .page { width: min(540px, calc(100% - 32px)); margin: 0 auto; padding: 44px 0 74px; }
-    .intro { margin: 0 auto 25px; text-align: center; }
-    .eyebrow { width: fit-content; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #e5d9ff23; border-radius: 999px; background: linear-gradient(120deg, #fff1, #b493ff0b 45%, #fff1); box-shadow: inset 0 1px #ffffff17, 0 5px 22px #6b50af19; backdrop-filter: blur(14px); color: #e0d4ff; font-size: 9px; font-weight: 700; letter-spacing: .15em; text-shadow: 0 0 16px #b89bff76; text-transform: uppercase; }
+    .hero { padding-block: clamp(50px, 7vw, 92px) 34px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .55fr 1fr; align-items: center; gap: clamp(20px, 4vw, 68px); }
+    .eyebrow { width: fit-content; display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid #e5d9ff20; border-radius: 999px; background: linear-gradient(120deg, #fff1, #b493ff0b 45%, #fff1); box-shadow: inset 0 1px #ffffff17; backdrop-filter: blur(12px); color: #e0d4ff; font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
     .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px #92f5cf; }
-    h1 { margin: 17px 0 6px; font-family: var(--display); font-size: clamp(38px, 8vw, 62px); font-weight: 680; letter-spacing: -.065em; line-height: 1; text-shadow: 0 8px 36px #0008; }
-    .shine { background: linear-gradient(100deg, #fff 0%, #c5a9ff 27%, #887bff 48%, #d4faff 57%, #b08eff 72%, #fff 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 16px #a98bff6b); animation: shine 7s ease-in-out infinite; }
-    .subtitle { margin: 0; color: #9e9aaf; font-size: 12px; letter-spacing: .025em; }
+    h1, h2, p { margin-top: 0; }
+    h1 { margin-block: 18px 20px; font-family: var(--display); font-size: clamp(49px, 6.3vw, 88px); font-weight: 680; letter-spacing: -.075em; line-height: .96; }
+    .shine { background: linear-gradient(100deg, #fff 0%, #d5bdff 28%, #a27fff 49%, #e9d5ff 58%, #ff875d 90%); background-size: 210% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 17px #a98bff5b); animation: shine 7s ease-in-out infinite; }
+    .hero-copy { max-width: 480px; margin-bottom: 0; color: #b9b8c5; font-size: 13px; line-height: 1.75; }
+    .signal { display: grid; justify-items: center; gap: 12px; padding: 20px 10px; border-inline: 1px solid #ffffff12; text-align: center; }
+    .signal svg { width: 35px; height: 35px; color: var(--violet); filter: drop-shadow(0 0 12px #bc42ff80); }
+    .signal strong { font-family: var(--display); font-size: 20px; letter-spacing: .03em; }
+    .signal span { color: #a29fb0; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .artist-panel { text-align: right; }
+    .artist-name { margin: 0 0 13px; font-family: var(--display); font-size: clamp(38px, 5vw, 68px); font-weight: 750; letter-spacing: -.07em; line-height: 1; text-shadow: 0 5px 30px #0005; }
+    .artist-name span { color: var(--orange); }
+    .artist-kicker { margin: 0 0 12px; color: #dad8e3; font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .artist-links { display: flex; justify-content: flex-end; gap: 10px; }
+    .artist-link { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid #ffffff17; border-radius: 8px; background: #ffffff07; color: #cfccd9; font-size: 10px; transition: .2s; }
+    .artist-link:hover { border-color: #c8a5ff5c; color: white; }
+    .artist-link svg { width: 14px; height: 14px; }
 
-    .product { overflow: hidden; border: 1px solid #dac8ff32; border-radius: 21px; background: linear-gradient(140deg, #ffffff0e, #a78aff0a 40%, #ffffff06), #10101bbf; box-shadow: inset 0 1px #ffffff24, 0 25px 70px #0006, 0 0 48px #9573ef18; backdrop-filter: blur(24px) saturate(140%); }
-    .cover-frame { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; isolation: isolate; background: radial-gradient(circle, #513c82, #131222 65%, #090912); }
+    .cover-frame { position: relative; aspect-ratio: 16 / 8.2; overflow: hidden; isolation: isolate; border: 1px solid #ffffff21; border-radius: 8px; background: #10111b; box-shadow: inset 0 1px #ffffff2b, 0 25px 70px #0005, 0 0 48px #9573ef10; }
     .cover-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .cover-frame::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, #09081220, transparent 35%, #09081222 64%, #07070edb), linear-gradient(115deg, #6e51a43b, transparent 47%, #10101a52); content: ""; pointer-events: none; }
-    .cover-reflection { position: absolute; z-index: 2; inset: 0; background: linear-gradient(128deg, #ffffff23, transparent 26%, transparent 66%, #bd9bff13); mix-blend-mode: screen; pointer-events: none; }
-    .cover-label { position: absolute; z-index: 3; top: 17px; left: 17px; padding: 8px 11px; border: 1px solid #ffffff44; border-radius: 999px; background: #11101d85; box-shadow: inset 0 1px #ffffff32, 0 5px 17px #0004; backdrop-filter: blur(15px); color: #f5f0ff; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-shadow: 0 0 13px #eadfff9c; }
-    .cover-title { position: absolute; z-index: 3; right: 24px; bottom: 25px; left: 24px; color: #fff; font-family: var(--display); font-size: clamp(40px, 9vw, 72px); font-weight: 750; letter-spacing: -.075em; line-height: .85; pointer-events: none; text-shadow: 0 2px 18px #000b, 0 0 35px #c3a6ff75; }
-    .cover-title span { display: block; margin-top: 8px; background: linear-gradient(100deg, #fff, #d9c1ff 42%, #9c87ff 72%, #f6edff); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px #9f80ff8c); }
-    .cover-index { position: absolute; z-index: 3; right: 18px; top: 18px; color: #ffffffc2; font-size: 9px; letter-spacing: .1em; text-shadow: 0 1px 12px #000; }
+    .cover-frame::after { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, #09081220, transparent 36%, #0908121c 62%, #07070eda), linear-gradient(105deg, #28173538, transparent 48%, #10101a32); content: ""; pointer-events: none; }
+    .cover-reflection { position: absolute; z-index: 2; inset: 0; background: linear-gradient(128deg, #ffffff1c, transparent 24%, transparent 72%, #bd9bff14); mix-blend-mode: screen; pointer-events: none; }
+    .cover-label { position: absolute; z-index: 3; top: 20px; left: 21px; padding: 8px 11px; border: 1px solid #ffffff42; border-radius: 999px; background: #11101d85; box-shadow: inset 0 1px #ffffff32, 0 5px 17px #0004; backdrop-filter: blur(15px); color: #f5f0ff; font-size: 8px; font-weight: 700; letter-spacing: .14em; text-shadow: 0 0 13px #eadfff9c; }
+    .cover-index { position: absolute; z-index: 3; top: 21px; right: 21px; color: #fffde1; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-shadow: 0 1px 12px #000; }
+    .cover-title { position: absolute; z-index: 3; bottom: clamp(20px, 4vw, 54px); left: clamp(20px, 4vw, 55px); margin: 0; font-family: var(--display); font-size: clamp(35px, 7vw, 84px); font-weight: 760; letter-spacing: -.075em; line-height: .9; text-shadow: 0 3px 22px #000b, 0 0 32px #c3a6ff75; }
+    .cover-title span { color: #d3b9ff; }
 
-    .track-section { padding: 22px clamp(18px, 4vw, 30px) 26px; }
-    .track-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .track-kicker { margin: 0 0 5px; color: #b89aff; font-size: 8px; font-weight: 700; letter-spacing: .17em; text-shadow: 0 0 12px #b89bff69; text-transform: uppercase; }
-    .track-heading h2 { margin: 0; font-family: var(--display); font-size: 20px; font-weight: 650; letter-spacing: -.035em; text-shadow: 0 0 16px #c2a6ff36; }
-    .like-button { flex: 0 0 auto; min-height: 37px; display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid #ffffff28; border-radius: 999px; background: linear-gradient(135deg, #ffffff14, #ffffff06); box-shadow: inset 0 1px #ffffff20; backdrop-filter: blur(12px); color: #d8d4e7; font-size: 10px; cursor: pointer; transition: transform .2s, border-color .2s, color .2s; }
-    .like-button:hover { transform: translateY(-2px); border-color: #ff9cbc73; }
-    .like-button svg { width: 15px; height: 15px; transition: transform .2s; }
+    .below-cover { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(265px, .75fr); gap: 18px; margin: 54px auto 78px; }
+    .glass-panel { border: 1px solid #ffffff1c; border-radius: 12px; background: linear-gradient(130deg, #ffffff0c, #aa8aff07 48%, #ffffff04), #11121dbb; box-shadow: inset 0 1px #ffffff16, 0 15px 48px #0003; backdrop-filter: blur(18px) saturate(130%); }
+    .track-panel { padding: clamp(20px, 3vw, 30px); }
+    .track-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .track-kicker { margin: 0 0 7px; color: #c195ff; font-size: 8px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .track-header h2 { margin: 0; font-family: var(--display); font-size: clamp(21px, 3vw, 31px); letter-spacing: -.04em; }
+    .like-button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid #ffffff27; border-radius: 999px; background: #ffffff08; color: #ddd9e8; font-size: 9px; cursor: pointer; transition: .2s; }
+    .like-button:hover { border-color: #ff9cbc73; }
+    .like-button svg { width: 14px; height: 14px; }
     .like-button[aria-pressed="true"] { border-color: #ff83a875; color: #ff9db9; }
-    .like-button[aria-pressed="true"] svg { fill: #ff83a8; transform: scale(1.14); }
-    .waveform { height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 2px; margin: 16px 0 7px; overflow: hidden; }
-    .waveform span { width: 3px; min-width: 2px; height: var(--bar-height); border-radius: 999px; background: linear-gradient(180deg, #c9b0ff, #8669dc); opacity: .55; transition: opacity .18s, background .18s, box-shadow .18s; }
-    .waveform span.played { background: linear-gradient(180deg, #bcf6df, #8b75ef); box-shadow: 0 0 9px #ad91ff75; opacity: 1; }
+    .like-button[aria-pressed="true"] svg { fill: #ff83a8; }
+    .waveform { height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 2px; margin: 16px 0 8px; overflow: hidden; }
+    .waveform span { width: 3px; min-width: 2px; height: var(--bar-height); border-radius: 999px; background: linear-gradient(180deg, #d4baff, #905fea); opacity: .53; transition: opacity .18s, background .18s; }
+    .waveform span.played { background: linear-gradient(180deg, #ffd2af, #b969eb); opacity: 1; }
     audio { width: 100%; height: 40px; accent-color: #b397ff; color-scheme: dark; }
     audio::-webkit-media-controls-panel { background: #ffffff0d; }
-    .clip-caption { margin: 9px 0 0; color: #9591a7; font-size: 9px; line-height: 1.6; text-align: center; }
+    .clip-caption { margin: 8px 0 0; color: #9c98a9; font-size: 9px; }
 
-    .buy-section { padding: 20px clamp(18px, 4vw, 30px) 23px; border-top: 1px solid var(--line); background: linear-gradient(135deg, #ffffff08, #9574e20b); }
-    .buy-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .price-label { display: block; margin-bottom: 3px; color: #9b97ad; font-size: 9px; }
-    .price { font-family: var(--display); font-size: 27px; font-weight: 730; letter-spacing: -.05em; text-shadow: 0 0 20px #b49aff4a; }
-    .price small { margin-left: 4px; color: #aba7bb; font-family: var(--body); font-size: 9px; font-weight: 500; letter-spacing: .03em; }
-    .button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 15px; border: 1px solid #ffffff2d; border-radius: 9px; background: linear-gradient(135deg, #ffffff18, #ffffff07); box-shadow: inset 0 1px #ffffff23, 0 7px 20px #0003; backdrop-filter: blur(13px); color: #f5f1ff; font-size: 10px; font-weight: 700; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
-    .button:hover:not(:disabled) { transform: translateY(-2px); border-color: #d6c2ff84; box-shadow: inset 0 1px #ffffff33, 0 10px 26px #9270fa27; }
+    .purchase-panel { padding: 23px; }
+    .purchase-kicker { margin: 0 0 15px; color: #c195ff; font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .price-label { display: block; margin-bottom: 2px; color: #a7a3b2; font-size: 9px; }
+    .price { font-family: var(--display); font-size: 32px; font-weight: 750; letter-spacing: -.05em; }
+    .price small { margin-left: 5px; color: #aaa6b5; font-family: var(--body); font-size: 9px; font-weight: 500; letter-spacing: .02em; }
+    .purchase-panel .button { width: 100%; margin-top: 13px; }
+    .button { min-height: 41px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border: 1px solid #ffffff2d; border-radius: 8px; background: linear-gradient(135deg, #ffffff18, #ffffff07); box-shadow: inset 0 1px #ffffff23; color: #f5f1ff; font-size: 10px; font-weight: 700; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s; }
+    .button:hover:not(:disabled) { transform: translateY(-2px); border-color: #d6c2ff84; box-shadow: inset 0 1px #ffffff33, 0 8px 22px #9270fa27; }
     .button:disabled { cursor: not-allowed; opacity: .45; }
-    .button.primary { border-color: #c0a1ff68; background: linear-gradient(115deg, #a581ff, #725bd5); box-shadow: inset 0 1px #ffffff6b, 0 8px 25px #9270ff3c; }
+    .button.primary { border-color: #d2a7ff66; background: linear-gradient(110deg, #a911e8, #7535d3); box-shadow: inset 0 1px #ffffff64, 0 7px 23px #9a2bda43; }
     .button svg { width: 15px; height: 15px; }
-    .cart-summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 9px 14px; margin-top: 16px; padding-top: 15px; border-top: 1px solid #ffffff16; }
+    .cart-summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 9px 12px; margin-top: 15px; padding-top: 14px; border-top: 1px solid #ffffff16; }
     .cart-summary[hidden], .download-button[hidden] { display: none; }
-    .cart-item { color: #d8d3e6; font-size: 10px; }
-    .cart-item span { display: block; margin-top: 4px; color: #8f8b9f; font-size: 9px; }
-    .cart-total { color: #fff; font-family: var(--display); font-size: 14px; font-weight: 700; }
-    .checkout-button, .download-button { grid-column: 1 / -1; width: 100%; }
-    .payment-message { min-height: 15px; margin: 11px 0 0; color: #aaa6ba; font-size: 9px; line-height: 1.5; text-align: center; }
+    .cart-item { color: #ded9e9; font-size: 9px; }
+    .cart-item span { display: block; margin-top: 3px; color: #918c9e; font-size: 8px; }
+    .cart-total { font-family: var(--display); font-size: 13px; font-weight: 700; }
+    .checkout-button, .download-button { grid-column: 1 / -1; }
+    .payment-message { min-height: 14px; margin: 10px 0 0; color: #a6a2b2; font-size: 8px; line-height: 1.5; text-align: center; }
     .payment-message.error { color: #ffabb9; }
+    .setup-link { display: block; margin-top: 7px; color: #d2b1ff; font-size: 8px; text-decoration: underline; }
     .download-button { border-color: #8de6bd60; background: linear-gradient(110deg, #247b5a, #256953); color: #edfff5; }
-    .support-note { margin: 12px 0 0; color: #817d91; font-size: 9px; text-align: center; }
+    .support-note { margin: 10px 0 0; color: #817d91; font-size: 8px; text-align: center; }
 
-    .footer { padding: 20px 0; border-top: 1px solid var(--line); color: #89859a; font-size: 9px; }
+    .footer { padding: 19px 0; border-top: 1px solid var(--line); color: #89859a; font-size: 9px; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .footer-brand { color: #d7c7ff; font-family: var(--display); font-weight: 700; letter-spacing: .06em; }
     .footer a:hover { color: white; }
-
     @keyframes shine { 0%, 100% { background-position: 100% 50%; } 50% { background-position: 0% 50%; } }
-    @media (max-width: 520px) {
-      .nav { min-height: 64px; gap: 6px; }
-      .brand { gap: 6px; font-size: 13px; }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr .55fr; row-gap: 28px; }
+      .artist-panel { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 18px; text-align: left; }
+      .artist-name { margin: 0; font-size: 45px; }
+      .artist-kicker { display: none; }
+      .artist-links { justify-content: flex-end; }
+      .below-cover { grid-template-columns: 1fr; }
+      .purchase-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 18px; }
+      .purchase-kicker { grid-column: 1 / -1; margin-bottom: 4px; }
+      .purchase-panel .button { width: auto; margin-top: 0; }
+      .cart-summary { grid-column: 1 / -1; }
+      .payment-message, .support-note, .setup-link { grid-column: 1 / -1; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: calc(100% - 32px); }
+      .nav { min-height: 64px; gap: 8px; }
+      .brand { gap: 7px; font-size: 13px; }
       .brand-mark { width: 28px; height: 28px; }
+      .nav-links { display: none; }
       .nav-actions { gap: 4px; }
-      .support-link, .social-link { gap: 4px; padding: 8px 7px; font-size: 8px; white-space: nowrap; }
-      .support-link svg, .social-link svg { width: 13px; height: 13px; }
-      .page { padding-top: 30px; }
-      .intro { margin-bottom: 18px; }
-      .product { border-radius: 16px; }
+      .support-link, .social-link { gap: 4px; padding: 8px 7px; font-size: 8px; }
+      .support-link svg, .social-link svg { width: 12px; height: 12px; }
+      .hero { padding-block: 38px 24px; }
+      .hero-grid { grid-template-columns: 1fr auto; gap: 22px 12px; }
+      h1 { margin-block: 14px; font-size: clamp(42px, 12vw, 62px); }
+      .hero-copy { font-size: 11px; }
+      .signal { gap: 7px; padding-inline: 12px; }
+      .signal svg { width: 27px; }
+      .signal strong { font-size: 14px; }
+      .signal span { font-size: 7px; }
+      .artist-panel { align-items: center; }
+      .artist-name { font-size: 34px; }
+      .artist-links { gap: 5px; }
+      .artist-link { padding: 7px 8px; font-size: 8px; }
+      .cover-frame { aspect-ratio: 4 / 3; border-radius: 6px; }
       .cover-label { top: 11px; left: 11px; padding: 7px 9px; font-size: 7px; }
-      .cover-index { top: 13px; right: 12px; font-size: 8px; }
-      .cover-title { right: 17px; bottom: 18px; left: 17px; font-size: clamp(35px, 10vw, 52px); }
-      .track-section { padding-block: 18px 20px; }
-      .track-heading h2 { font-size: 18px; }
-      .like-button { padding-inline: 9px; font-size: 9px; }
+      .cover-index { top: 13px; right: 11px; font-size: 7px; }
+      .cover-title { bottom: 18px; left: 16px; font-size: clamp(31px, 9vw, 48px); }
+      .below-cover { gap: 11px; margin-block: 31px 42px; }
+      .track-panel { padding: 18px 15px; }
+      .track-header h2 { font-size: 20px; }
+      .like-button { gap: 5px; padding: 8px 9px; font-size: 8px; }
       .waveform { gap: 1px; }
       .waveform span { width: 2px; }
-      .buy-section { padding-block: 18px 20px; }
-      .buy-row { align-items: flex-end; }
-      .buy-row > .button { min-height: 40px; padding-inline: 11px; }
+      .purchase-panel { padding: 17px 15px; gap: 4px 10px; }
+      .price { font-size: 28px; }
+      .purchase-panel .button { min-height: 38px; padding-inline: 10px; font-size: 9px; }
       .footer-inner { flex-wrap: wrap; }
+    }
+    @media (max-width: 360px) {
+      .brand { font-size: 11px; }
+      .brand-mark { width: 25px; height: 25px; }
+      .nav-actions { gap: 3px; }
+      .support-link, .social-link { padding: 7px 5px; font-size: 7px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) auto; }
+      .artist-name { font-size: 30px; }
+      .artist-link { padding-inline: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -138,10 +193,15 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 15.5c3.1-4.6 5.8-4.6 8.4-.7 2.5 3.9 4.8 3.9 7.6-.8M4 9.2c3.1-4.6 5.8-4.6 8.4-.7 2.5 3.9 4.8 3.9 7.6-.8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></span>
         <span class="brand-name">MISHA <span>MUSIC</span></span>
       </a>
+      <div class="nav-links">
+        <a href="#portada">Portada</a>
+        <a href="#preview">El beat</a>
+        <a href="#compra">Comprar</a>
+      </div>
       <div class="nav-actions">
         <a class="support-link" href="https://wa.me/529821299946?text=Hola%20Misha%20Music%2C%20necesito%20soporte." target="_blank" rel="noopener noreferrer" aria-label="Contactar soporte por WhatsApp">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7A8.5 8.5 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.3 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.5 2.1 2 .2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.7.5-1-.1-2.3-.7-3.6-1.8-1.2-1-2.1-2.4-2.3-3.4-.2-1 .1-1.8.6-2.4Z" fill="currentColor"/></svg>
-          Soporte
+          WPP Soporte
         </a>
         <a class="social-link" href="https://www.instagram.com/mishka_nyx/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram de Misha Music">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.7" cy="6.8" r="1" fill="currentColor"/></svg>
@@ -151,29 +211,48 @@
     </nav>
   </header>
 
-  <main class="page">
-    <div class="intro">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> Un beat · Una galaxia</div>
-      <h1>Reguetón <span class="shine">Galaxy</span></h1>
-      <p class="subtitle">Misha Music · Beat original</p>
-    </div>
-
-    <article class="product" aria-label="Reguetón Galaxy, beat original">
-      <div class="cover-frame">
-        <video class="cover-video" autoplay muted loop playsinline preload="metadata" aria-label="Video de portada animado de Reguetón Galaxy">
-          <source src="/assets/regueton-galaxy-cover.mp4" type="video/mp4">
-        </video>
-        <span class="cover-label">MISHA MUSIC · ORIGINAL BEAT</span>
-        <span class="cover-index">SINGLE 001</span>
-        <div class="cover-title" aria-hidden="true">REGUETÓN<span>GALAXY</span></div>
-        <div class="cover-reflection" aria-hidden="true"></div>
-      </div>
-
-      <section class="track-section" aria-labelledby="track-title">
-        <div class="track-heading">
+  <main>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Beat original · Misha Music</div>
+          <h1 id="hero-title">Escucha <span class="shine">ahora.</span></h1>
+          <p class="hero-copy">Un viaje de reguetón galáctico. Mira el video de portada, escucha el preview y haz tuyo el beat.</p>
+        </div>
+        <div class="signal" aria-label="Preview de 60 segundos desde la mitad del beat">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12h3l2-6 4 12 3-9 2 6 2-3h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.2" opacity=".45"/></svg>
+          <strong>60 SEG</strong>
+          <span>Desde la mitad</span>
+        </div>
+        <div class="artist-panel">
           <div>
-            <p class="track-kicker">Preview · Fragmento desde la mitad</p>
-            <h2 id="track-title">Escucha el beat</h2>
+            <p class="artist-kicker">Tu próximo sonido</p>
+            <h2 class="artist-name">Misha Music<span>✳</span></h2>
+          </div>
+          <div class="artist-links">
+            <a class="artist-link" href="https://www.instagram.com/mishka_nyx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Misha Music">Instagram ↗</a>
+            <a class="artist-link" href="https://wa.me/529821299946?text=Hola%20Misha%20Music%2C%20necesito%20soporte." target="_blank" rel="noopener noreferrer" aria-label="Soporte por WhatsApp">Soporte ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cover-frame shell" id="portada" aria-label="Video en bucle de portada para Reguetón Galaxy">
+      <video class="cover-video" autoplay muted loop playsinline preload="metadata" aria-label="Visualizer de Reguetón Galaxy en bucle">
+        <source src="/assets/regueton-galaxy-cover.mp4" type="video/mp4">
+      </video>
+      <span class="cover-label">MISHA MUSIC · SINGLE 001</span>
+      <span class="cover-index">REGUETÓN · BEAT ORIGINAL</span>
+      <h2 class="cover-title">REGUETÓN <span>GALAXY</span></h2>
+      <div class="cover-reflection" aria-hidden="true"></div>
+    </section>
+
+    <section class="below-cover shell">
+      <div class="track-panel glass-panel" id="preview" aria-labelledby="track-title">
+        <div class="track-header">
+          <div>
+            <p class="track-kicker">Preview · Desde la mitad del beat</p>
+            <h2 id="track-title">Reguetón Galaxy</h2>
           </div>
           <button class="like-button" id="like-button" type="button" aria-pressed="false" aria-label="Dejar like">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 8.7c0 4.1-5.2 7.7-8 9.6a1.4 1.4 0 0 1-1.6 0c-2.8-1.9-8-5.5-8-9.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
@@ -185,17 +264,17 @@
           <source src="/assets/regueton-galaxy-preview.wav" type="audio/wav">
           Tu navegador no puede reproducir este audio.
         </audio>
-        <p class="clip-caption">Preview de 60 segundos desde la mitad del beat.</p>
-      </section>
+        <p class="clip-caption">Fragmento de 60 segundos a partir de la mitad de la canción.</p>
+      </div>
 
-      <section class="buy-section" aria-label="Comprar Reguetón Galaxy">
-        <div class="buy-row">
-          <div><span class="price-label">Licencia del beat</span><strong class="price">$2.00<small>USD</small></strong></div>
-          <button class="button primary" id="add-to-cart" type="button">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.4 11.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 9H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1" fill="currentColor"/><circle cx="18" cy="21" r="1" fill="currentColor"/></svg>
-            Añadir al carrito
-          </button>
-        </div>
+      <aside class="purchase-panel glass-panel" id="compra" aria-label="Comprar Reguetón Galaxy">
+        <p class="purchase-kicker">Licencia digital · Descarga completa</p>
+        <span class="price-label">Precio del beat</span>
+        <strong class="price">$2.00<small>USD</small></strong>
+        <button class="button primary" id="add-to-cart" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.4 11.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 9H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1" fill="currentColor"/><circle cx="18" cy="21" r="1" fill="currentColor"/></svg>
+          Añadir al carrito
+        </button>
         <div class="cart-summary" id="cart-summary" hidden aria-live="polite">
           <div class="cart-item">Reguetón Galaxy <span>1 beat · Licencia digital</span></div>
           <strong class="cart-total">$2.00</strong>
@@ -203,9 +282,10 @@
           <a class="button download-button" id="download-button" href="#" hidden>Descargar beat</a>
         </div>
         <p class="payment-message" id="payment-message" role="status" aria-live="polite">Añade el beat al carrito para continuar.</p>
+        <a class="setup-link" id="activate-payments" href="https://www.mercadopago.com.mx/developers/panel" target="_blank" rel="noopener noreferrer" hidden>Activar pagos en Mercado Pago ↗</a>
         <p class="support-note">¿Necesitas ayuda? Escríbenos a soporte por WhatsApp.</p>
-      </section>
-    </article>
+      </aside>
+    </section>
   </main>
 
   <footer class="footer">
@@ -224,14 +304,12 @@
     const paymentMessage = document.querySelector("#payment-message");
     const checkoutButton = document.querySelector("#checkout");
     const downloadButton = document.querySelector("#download-button");
+    const activatePaymentsLink = document.querySelector("#activate-payments");
     let checkoutReady = false;
     let cartContainsBeat = false;
-    let downloadUrl = "";
 
     document.querySelector("#year").textContent = new Date().getFullYear();
-
-    const barCount = 56;
-    waveform.innerHTML = Array.from({ length: barCount }, (_, index) => {
+    waveform.innerHTML = Array.from({ length: 56 }, (_, index) => {
       const height = 14 + Math.abs(Math.sin(index * 12.9898) * Math.cos(index * 5.731)) * 86;
       return `<span style="--bar-height:${height.toFixed(1)}%"></span>`;
     }).join("");
@@ -239,10 +317,9 @@
     function updateWaveform() {
       const progress = audio.duration ? audio.currentTime / audio.duration : 0;
       waveform.querySelectorAll("span").forEach((bar, index) => {
-        bar.classList.toggle("played", index / barCount < progress);
+        bar.classList.toggle("played", index / 56 < progress);
       });
     }
-
     audio.addEventListener("timeupdate", updateWaveform);
     audio.addEventListener("seeked", updateWaveform);
 
@@ -275,13 +352,15 @@
         const config = await response.json();
         checkoutReady = response.ok && config.checkoutReady === true;
         checkoutButton.disabled = !checkoutReady;
+        activatePaymentsLink.hidden = checkoutReady;
         paymentMessage.textContent = checkoutReady
           ? "Pago seguro con Mercado Pago. La descarga aparece tras confirmar el pago."
-          : "El checkout seguro se habilitará al configurar Mercado Pago en el servidor.";
+          : "El checkout se habilitará al configurar Mercado Pago en el servidor.";
       } catch (error) {
         checkoutReady = false;
         checkoutButton.disabled = true;
-        paymentMessage.textContent = "No se pudo conectar con el servidor de pagos. Inténtalo más tarde.";
+        activatePaymentsLink.hidden = false;
+        paymentMessage.textContent = "No se pudo conectar con el servidor de pagos.";
         paymentMessage.classList.add("error");
         console.error("No se pudo consultar la configuración de pagos.", error);
       }
@@ -294,7 +373,7 @@
       paymentMessage.classList.toggle("error", !checkoutReady);
       paymentMessage.textContent = checkoutReady
         ? "Listo para pagar con Mercado Pago."
-        : "El carrito está listo; el pago se habilitará al configurar Mercado Pago.";
+        : "El carrito está listo; activa Mercado Pago para continuar.";
     });
 
     checkoutButton.addEventListener("click", async () => {
@@ -309,9 +388,7 @@
           body: JSON.stringify({ productId })
         });
         const result = await response.json();
-        if (!response.ok || !result.checkoutUrl) {
-          throw new Error(result.error || "No se pudo iniciar el pago.");
-        }
+        if (!response.ok || !result.checkoutUrl) throw new Error(result.error || "No se pudo iniciar el pago.");
         window.location.assign(result.checkoutUrl);
       } catch (error) {
         checkoutButton.disabled = false;
@@ -334,7 +411,6 @@
         paymentMessage.textContent = "No se confirmó el pago. Si ya pagaste, contacta a soporte por WhatsApp.";
         return;
       }
-
       paymentMessage.classList.remove("error");
       paymentMessage.textContent = "Verificando tu pago con Mercado Pago…";
       checkoutButton.disabled = true;
@@ -345,11 +421,8 @@
           body: JSON.stringify({ paymentId, externalReference })
         });
         const result = await response.json();
-        if (!response.ok || !result.downloadUrl) {
-          throw new Error(result.error || "No se pudo verificar el pago.");
-        }
-        downloadUrl = result.downloadUrl;
-        downloadButton.href = downloadUrl;
+        if (!response.ok || !result.downloadUrl) throw new Error(result.error || "No se pudo verificar el pago.");
+        downloadButton.href = result.downloadUrl;
         downloadButton.hidden = false;
         paymentMessage.textContent = "Pago confirmado. Ya puedes descargar tu beat.";
       } catch (error) {
