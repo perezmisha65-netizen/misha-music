@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090913">
-  <meta name="description" content="Beats originales y sonidos para llevar tu próximo proyecto a otra órbita. Encuentra tu sonido en Nébula Sounds.">
+  <meta name="description" content="Beats y sonidos originales de Misha Music. Encuentra tu sonido y lleva tu próximo proyecto a otra órbita.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%239b79ff'/%3E%3Cpath d='M6 19c4-6 8-6 11-1s6 5 9-1M6 11c4-6 8-6 11-1s6 5 9-1' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-  <title>Nébula Sounds — Encuentra tu próximo sonido</title>
+  <title>Misha Music — Beats de otra dimensión</title>
   <style>
     :root {
       color-scheme: dark;
@@ -48,11 +48,11 @@
     .hero::before { position: absolute; z-index: -2; inset: 0; content: ""; background: radial-gradient(ellipse at 73% 44%, #492b743f 0, transparent 39%), radial-gradient(ellipse at 16% 95%, #45257926 0, transparent 41%), linear-gradient(180deg, #0b0a18 0%, #0a0a14 100%); }
     .hero::after { position: absolute; z-index: -1; inset: -16px; content: ""; opacity: .45; background-image: radial-gradient(1px 1px at 8% 17%, #fff 60%, transparent), radial-gradient(1px 1px at 17% 63%, #bdaaff 60%, transparent), radial-gradient(1px 1px at 38% 21%, #fff 60%, transparent), radial-gradient(1px 1px at 44% 79%, #d1c7ff 60%, transparent), radial-gradient(1px 1px at 87% 17%, #fff 60%, transparent), radial-gradient(1.5px 1.5px at 92% 69%, #d6c8ff 60%, transparent), radial-gradient(1px 1px at 61% 88%, #fff 60%, transparent), radial-gradient(1px 1px at 72% 11%, #fff 60%, transparent), radial-gradient(1px 1px at 27% 92%, #fff 60%, transparent); background-size: 380px 280px; background-position: calc(50% + var(--pointer-x, 0px)) calc(50% + var(--pointer-y, 0px)); }
     .hero-inner { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 34px; padding-block: 72px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #c7b6ff; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 9px 13px; border: 1px solid #e5d9ff20; border-radius: 999px; background: linear-gradient(120deg, #fff1, #b493ff0b 45%, #fff1); box-shadow: inset 0 1px #ffffff17, 0 5px 22px #6b50af19; backdrop-filter: blur(14px); color: #e0d4ff; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-shadow: 0 0 16px #b89bff76; text-transform: uppercase; }
     .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px #92f5cf; }
     h1, h2, h3, p { margin-top: 0; }
     h1 { max-width: 590px; margin-block: 21px 17px; font-family: var(--display); font-size: clamp(42px, 5.7vw, 70px); font-weight: 600; letter-spacing: -.065em; line-height: 1.03; }
-    .gradient-text { color: #b69aff; background: linear-gradient(95deg, #c7a9ff, #9382ff 55%, #7fe6dc); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text { color: #b69aff; background: linear-gradient(105deg, #f3eaff 0%, #b99aff 22%, #8276fa 45%, #cbfaff 54%, #aa8aff 68%, #f5edff 82%, #9278ee 100%); background-size: 220% 100%; background-position: 100% 50%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 18px #a98bff55); animation: glass-shimmer 7s ease-in-out infinite; }
     .hero-copy { max-width: 435px; color: #aaa9bb; font-size: 14px; line-height: 1.8; }
     .hero-actions { display: flex; align-items: center; gap: 20px; margin-top: 29px; }
     .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 18px; border: 0; border-radius: 8px; background: linear-gradient(110deg, #a581ff, #7d68ea); box-shadow: 0 8px 30px #9270ff32; color: white; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform .2s, filter .2s; }
@@ -70,7 +70,7 @@
     .orbit-spark { position: absolute; z-index: 2; width: 7px; height: 7px; border-radius: 50%; background: #d6c7ff; box-shadow: 0 0 14px 3px #b390ff90; animation: spark-pulse 2.6s ease-in-out infinite; }
     .spark-one { top: 49px; right: 91px; }
     .spark-two { bottom: 60px; left: 77px; width: 4px; height: 4px; }
-    .floating-label { position: absolute; right: 7px; bottom: 32px; padding: 12px 15px; border: 1px solid #ffffff17; border-radius: 11px; background: #171525c9; backdrop-filter: blur(12px); box-shadow: 0 12px 35px #0004; }
+    .floating-label { position: absolute; right: 7px; bottom: 32px; padding: 13px 17px; border: 1px solid #e8ddff30; border-radius: 12px; background: linear-gradient(135deg, #ffffff12, #8c70d31b 48%, #ffffff08), #171525bb; backdrop-filter: blur(18px) saturate(145%); box-shadow: inset 0 1px #ffffff27, 0 12px 35px #0005, 0 0 25px #ad8dff19; transform: translateZ(34px); }
     .floating-label strong { display: block; font-family: var(--display); font-size: 11px; }
     .floating-label span { display: block; margin-top: 4px; color: #9290a6; font-size: 9px; }
 
@@ -82,7 +82,7 @@
 
     .catalog { padding-block: 82px 88px; }
     .catalog-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 27px; }
-    .section-kicker { margin-bottom: 9px; color: #ab91ff; font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .section-kicker { width: fit-content; margin-bottom: 12px; padding: 6px 10px; border: 1px solid #c1a5ff26; border-radius: 999px; background: linear-gradient(115deg, #a58bff20, #ffffff08); box-shadow: inset 0 1px #ffffff14, 0 0 18px #9072ed12; backdrop-filter: blur(10px); color: #cbb9ff; font-size: 9px; font-weight: 700; letter-spacing: .15em; text-shadow: 0 0 14px #b79aff63; text-transform: uppercase; }
     h2 { margin-bottom: 0; font-family: var(--display); font-size: clamp(28px, 3vw, 37px); font-weight: 600; letter-spacing: -.05em; }
     .catalog-description { margin-top: 8px; margin-bottom: 0; color: var(--muted); font-size: 12px; }
     .catalog-tools { display: flex; align-items: center; gap: 9px; }
@@ -97,7 +97,7 @@
     .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
     .product-card { --tilt-x: 0deg; --tilt-y: 0deg; --spotlight-x: 50%; --spotlight-y: 50%; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: radial-gradient(circle at var(--spotlight-x) var(--spotlight-y), #9b79ff1b, transparent 55%), linear-gradient(165deg, #151522, #10101b); transform-style: preserve-3d; transition: border-color .25s, transform .25s ease, box-shadow .25s; }
     .product-card:hover { transform: perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)) translateY(-5px); border-color: #ad92ff70; box-shadow: 0 20px 44px #0005, 0 0 25px #9b79ff12; }
-    .artwork { position: relative; height: 155px; display: grid; place-items: center; overflow: hidden; }
+    .artwork { position: relative; height: 155px; display: grid; place-items: center; overflow: hidden; perspective: 650px; transform-style: preserve-3d; }
     .artwork::before, .artwork::after { position: absolute; content: ""; border-radius: 50%; }
     .artwork::before { width: 128px; height: 128px; background: var(--planet); box-shadow: inset -20px -12px 27px #090916a8, 0 0 47px var(--glow); animation: mini-planet-float 6s ease-in-out infinite; }
     .artwork::after { width: 194px; height: 59px; border: 4px solid color-mix(in srgb, var(--planet) 48%, transparent); transform: rotate(-27deg); animation: mini-orbit 8s ease-in-out infinite alternate; }
@@ -118,14 +118,15 @@
     .artwork-eight { --planet: #759bea; --glow: #587fdf50; background: radial-gradient(ellipse at 50% 76%, #364f9e42, transparent 65%), #10131e; }
     .artwork-eight::before { background: radial-gradient(circle at 35% 29%, #d0e4ff, #7295e2 36%, #394a91 78%); }
     .artwork.stars { background-image: radial-gradient(1px 1px at 21% 24%, #fff 50%, transparent), radial-gradient(1px 1px at 79% 19%, #fff 50%, transparent), radial-gradient(1px 1px at 84% 77%, #fff 50%, transparent), radial-gradient(1px 1px at 15% 72%, #fff 50%, transparent), radial-gradient(1px 1px at 60% 12%, #fff 50%, transparent), radial-gradient(ellipse at 50% 76%, #3020444d, transparent 65%), #11111e; }
-    .play-button { position: absolute; z-index: 2; left: 12px; bottom: 12px; width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid #ffffff2b; border-radius: 50%; background: #10101bbf; color: white; cursor: pointer; transition: background .2s, transform .2s; }
+    .play-button { position: absolute; z-index: 2; left: 12px; bottom: 12px; width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid #ffffff40; border-radius: 50%; background: linear-gradient(145deg, #ffffff22, #10101bbf); box-shadow: inset 0 1px #ffffff36, 0 5px 14px #0007; backdrop-filter: blur(12px); color: white; cursor: pointer; transform: translateZ(24px); transition: background .2s, transform .2s; }
     .play-button:hover { transform: scale(1.07); background: #9b79ff; }
     .play-button svg { width: 12px; height: 12px; }
-    .license-badge { position: absolute; top: 12px; right: 11px; padding: 5px 8px; border: 1px solid #ffffff21; border-radius: 999px; background: #11111ca6; color: #eee9ff; font-size: 8px; font-weight: 600; letter-spacing: .04em; }
-    .card-body { padding: 14px 13px 13px; }
+    .license-badge { position: absolute; top: 12px; right: 11px; padding: 6px 9px; border: 1px solid #ffffff34; border-radius: 999px; background: linear-gradient(130deg, #ffffff1c, #11111c9c); box-shadow: inset 0 1px #ffffff28; backdrop-filter: blur(12px); color: #f2ecff; font-size: 8px; font-weight: 600; letter-spacing: .08em; text-shadow: 0 0 10px #d6c3ff70; transform: translateZ(22px); }
+    .card-body { padding: 14px 13px 13px; transform: translateZ(8px); }
     .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 5px; color: #9a98ad; font-size: 9px; }
     .tag { color: #b69eff; font-weight: 600; }
-    .product-card h3 { overflow: hidden; margin: 9px 0 12px; font-family: var(--display); font-size: 15px; font-weight: 600; letter-spacing: -.025em; text-overflow: ellipsis; white-space: nowrap; }
+    .product-card h3 { overflow: hidden; margin: 9px 0 12px; font-family: var(--display); font-size: 15px; font-weight: 600; letter-spacing: -.025em; text-shadow: 0 0 16px #c0a9ff37; text-overflow: ellipsis; transition: color .2s, text-shadow .2s; white-space: nowrap; }
+    .product-card:hover h3 { color: #e8dcff; text-shadow: 0 0 18px #c0a9ff8c; }
     .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 11px; border-top: 1px solid var(--line); }
     .price { font-family: var(--display); font-size: 16px; font-weight: 700; }
     .price small { display: block; margin-top: 2px; color: #9391a7; font-family: var(--body); font-size: 8px; font-weight: 400; }
@@ -133,12 +134,18 @@
     .add-button:hover { background: #9b79ff35; }
     .empty-state { grid-column: 1 / -1; padding: 52px 20px; border: 1px dashed var(--line); border-radius: 11px; color: var(--muted); text-align: center; font-size: 13px; }
 
-    .custom-banner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 28px; overflow: hidden; margin-bottom: 84px; padding: 31px 35px; border: 1px solid #9b79ff3b; border-radius: 14px; background: radial-gradient(ellipse at 91% 50%, #7453c532, transparent 33%), linear-gradient(110deg, #171324, #171522); }
+    .custom-banner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 28px; overflow: hidden; margin-bottom: 84px; padding: 31px 35px; border: 1px solid #c4a5ff35; border-radius: 17px; background: radial-gradient(ellipse at 91% 50%, #7453c532, transparent 33%), linear-gradient(110deg, #ffffff0b, #171324ed 40%, #171522ed); box-shadow: inset 0 1px #ffffff18, 0 20px 60px #0003, 0 0 38px #9473f015; backdrop-filter: blur(16px) saturate(135%); }
     .custom-banner::after { position: absolute; right: 130px; top: -81px; width: 220px; height: 220px; border: 1px solid #b797ff19; border-radius: 50%; content: ""; box-shadow: 0 0 0 20px #b797ff08, 0 0 0 40px #b797ff05; animation: banner-orbit 18s linear infinite; }
     .custom-copy { position: relative; z-index: 1; }
     .custom-copy h2 { font-size: 24px; }
     .custom-copy p { margin: 7px 0 0; color: #aaa8bb; font-size: 11px; }
     .custom-banner .primary-button { position: relative; z-index: 1; flex-shrink: 0; }
+    .contact-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
+    .social-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 15px; border: 1px solid #ffffff2b; border-radius: 9px; background: linear-gradient(135deg, #ffffff16, #ffffff06); box-shadow: inset 0 1px #ffffff23, 0 6px 20px #0003; backdrop-filter: blur(14px); color: #f3efff; font-size: 11px; font-weight: 700; transition: transform .2s, border-color .2s, box-shadow .2s; }
+    .social-button:hover { transform: translateY(-3px); border-color: #c9afff82; box-shadow: inset 0 1px #ffffff33, 0 10px 26px #9370fa28; }
+    .social-button svg { width: 16px; height: 16px; }
+    .social-button.whatsapp svg { color: #91f5bd; }
+    .social-button.instagram svg { color: #f2b5e2; }
     .footer { padding-block: 23px; border-top: 1px solid var(--line); color: #828095; font-size: 10px; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .footer-brand { color: #d5c6ff; font-family: var(--display); font-weight: 700; }
@@ -196,6 +203,7 @@
       .eyebrow-dot { animation: spark-pulse 2.6s ease-in-out infinite; }
     }
     @keyframes star-drift { to { background-position: calc(50% + 24px) calc(50% - 18px); } }
+    @keyframes glass-shimmer { 0%, 100% { background-position: 100% 50%; } 50% { background-position: 0% 50%; } }
     .overlay { position: fixed; z-index: 20; inset: 0; visibility: hidden; background: #05050bb3; opacity: 0; transition: opacity .22s, visibility .22s; }
     .overlay.open { visibility: visible; opacity: 1; }
     .cart-panel { position: absolute; top: 0; right: 0; width: min(410px, 100%); height: 100%; display: flex; flex-direction: column; padding: 25px; border-left: 1px solid var(--line); background: #10101c; transform: translateX(100%); transition: transform .25s ease; }
@@ -271,11 +279,11 @@
 
   <div class="nav-wrap">
     <nav class="nav shell" aria-label="Navegación principal">
-      <a class="brand" href="#" aria-label="Nébula Sounds, inicio">
+      <a class="brand" href="#" aria-label="Misha Music, inicio">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none"><path d="M4 15.5c3.1-4.6 5.8-4.6 8.4-.7 2.5 3.9 4.8 3.9 7.6-.8M4 9.2c3.1-4.6 5.8-4.6 8.4-.7 2.5 3.9 4.8 3.9 7.6-.8" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
         </span>
-        <span>NÉBULA <span>SOUNDS</span></span>
+        <span>Misha <span>Music</span></span>
       </a>
       <div class="nav-links">
         <a href="#beats">Beats</a>
@@ -295,7 +303,7 @@
         <div>
           <div class="eyebrow"><span class="eyebrow-dot"></span> Tu próximo hit está aquí</div>
           <h1>Sonidos de otro <span class="gradient-text">universo.</span></h1>
-          <p class="hero-copy">Beats originales y sonidos únicos, listos para llevar tu música a otra dimensión. Encuentra tu sonido. Hazlo tuyo.</p>
+          <p class="hero-copy">En Misha Music encuentras beats originales y sonidos únicos, listos para llevar tu música a otra dimensión. Encuentra tu sonido. Hazlo tuyo.</p>
           <div class="hero-actions">
             <a class="primary-button" href="#beats">Explorar beats <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="#contacto">¿Un sonido a medida?</a>
@@ -344,18 +352,27 @@
 
     <section class="custom-banner shell" id="contacto" data-reveal>
       <div class="custom-copy">
-        <div class="section-kicker">Creado para ti</div>
-        <h2>¿Tienes un sonido en mente?</h2>
-        <p>Hablemos de tu proyecto. Creamos beats a medida para tu visión.</p>
+        <div class="section-kicker">Misha Music · Conectemos</div>
+        <h2>Tu próximo hit empieza aquí.</h2>
+        <p>Cuéntame tu idea por WhatsApp y sígueme en Instagram para nuevos beats y sonidos.</p>
       </div>
-      <a class="primary-button" href="mailto:hola@nebulasounds.com?subject=Beat%20personalizado">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
+      <div class="contact-actions">
+        <a class="social-button whatsapp" data-whatsapp-link href="https://wa.me/529821299946" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp, abre en una pestaña nueva">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7A8.5 8.5 0 1 1 20.5 11.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.3 8.1c.2-.4.4-.4.7-.4h.4c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.5 2.1 2 .2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .4-.2 1-.6 1.3-.4.4-1 .6-1.7.5-1-.1-2.3-.7-3.6-1.8-1.2-1-2.1-2.4-2.3-3.4-.2-1 .1-1.8.6-2.4Z" fill="currentColor"/></svg>
+          WhatsApp
+        </a>
+        <a class="social-button instagram" href="https://www.instagram.com/mishka_nyx/" target="_blank" rel="noopener noreferrer" aria-label="Sigue a Misha Music en Instagram, abre en una pestaña nueva">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.7" cy="6.8" r="1" fill="currentColor"/></svg>
+          Instagram
+        </a>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner shell">
-      <a class="footer-brand" href="#">NÉBULA SOUNDS</a>
-      <span>© <span id="year"></span> Nébula Sounds. Hecho para crear.</span>
+      <a class="footer-brand" href="#">MISHA MUSIC</a>
+      <span>© <span id="year"></span> Misha Music. Hecho para crear.</span>
       <div class="footer-links" data-reveal><a href="#contacto">Contacto</a><a href="#beats">Licencias</a></div>
     </div>
   </footer>
@@ -367,7 +384,7 @@
       <div class="cart-foot">
         <div class="cart-total"><span>Total</span><strong id="cart-total">$0.00</strong></div>
         <button class="primary-button checkout" id="checkout" type="button">Solicitar compra <span aria-hidden="true">↗</span></button>
-        <p class="cart-note">La compra se coordina por correo. Recibirás los detalles de licencia y entrega al confirmar.</p>
+        <p class="cart-note">Al continuar, se abrirá WhatsApp con el resumen del pedido para coordinar la licencia y la entrega.</p>
       </div>
     </aside>
   </div>
@@ -387,6 +404,7 @@
 
     const grid = document.querySelector("#product-grid");
     const cart = [];
+    const whatsappNumber = "529821299946";
     let activeFilter = "Todos";
     let searchTerm = "";
     let toastTimeout;
@@ -573,9 +591,8 @@
       }
       const lines = cart.map(({ product, quantity }) => `- ${product.name} x${quantity}: ${formatPrice(product.price * quantity)}`);
       const total = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-      const subject = encodeURIComponent("Solicitud de compra — Nébula Sounds");
-      const body = encodeURIComponent(`Hola, quiero solicitar estos beats:\n\n${lines.join("\n")}\n\nTotal: ${formatPrice(total)}\n\nPor favor, envíenme los detalles de licencia y pago.`);
-      window.location.href = `mailto:hola@nebulasounds.com?subject=${subject}&body=${body}`;
+      const message = encodeURIComponent(`Hola Misha Music, quiero solicitar estos beats:\n\n${lines.join("\n")}\n\nTotal: ${formatPrice(total)}\n\nEnvíame los detalles de licencia y entrega, por favor.`);
+      window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank", "noopener,noreferrer");
     });
 
     document.querySelector("#year").textContent = new Date().getFullYear();
